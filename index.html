@@ -1,0 +1,192 @@
+‏SAJAD ALI IBRAHIM, [2/16/2026 2:17 PM]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>You are so beautiful, Yaman ❤️</title>
+    <style>
+        body { background: #000; margin: 0; overflow: hidden; font-family: sans-serif; cursor: pointer; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center;
+        }
+
+        #intro-text { color: #ea80b0; font-size: 2.2rem; margin-bottom: 15px; }
+        #start-prompt { color: #ccc; font-size: 1rem; }
+
+        #main-content {
+            position: relative; width: 100%; height: 100vh; display: flex; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 1.5s ease;
+        }
+
+        /* حاوية القلب بنبض هادئ */
+        #heart-box {
+            position: relative; 
+            width: 1px; height: 1px;
+            animation: softPulse 2.5s infinite ease-in-out;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* الكلمات العربية */
+        .heart-word {
+            position: absolute; color: #ea80b0; 
+            font-size: 1.2rem; 
+            text-shadow: 0 0 10px rgba(234, 128, 176, 0.4); 
+            opacity: 0.8; white-space: nowrap; pointer-events: none;
+            direction: rtl;
+            font-weight: bold;
+        }
+
+        /* الرسالة الإنجليزية - باللون الأشقر مع قلب */
+        #english-message {
+            position: absolute;
+            color: #F4D03F; 
+            font-size: 0.95rem;
+            text-align: center;
+            max-width: 240px;
+            line-height: 1.5;
+            z-index: 10;
+            text-shadow: 0 0 12px rgba(244, 208, 63, 0.4);
+            font-weight: 400;
+        }
+
+        /* الفراشات */
+        .butterfly {
+            position: absolute;
+            width: 30px; /* حجم الفراشة */
+            height: 30px;
+            background-color: transparent; /* لجعلها شفافة بالبداية */
+            animation: flyAround 15s infinite ease-in-out; /* حركة الطيران */
+            z-index: 1; /* خلف القلب */
+            pointer-events: none;
+        }
+
+        /* صورة الفراشة */
+        .butterfly::before {
+            content: '🦋'; /* إيموجي الفراشة */
+            font-size: 25px;
+            position: absolute;
+            top: 0; left: 0;
+            transform: scaleX(var(--direction, 1)); /* لقلب اتجاه الفراشة */
+        }
+
+        @keyframes flyAround {
+            0% { transform: translate(0, 0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            20% { transform: translate(100px, 50px) scale(1.1); }
+            40% { transform: translate(-150px, 100px) scale(0.9); }
+            60% { transform: translate(200px, -50px) scale(1.2); }
+            80% { transform: translate(-100px, -150px) scale(1); }
+            100% { transform: translate(0, 0) scale(1); opacity: 0; }
+        }
+
+        /* عنصر الأمن السيبراني */
+        #cyber-sec-hint {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            color: #00FF00; /* أخضر نيون */
+            font-family: 'monospace'; /* خط شيفرة */
+            font-size: 0.7rem;
+            opacity: 0;
+            animation: revealCyberHint 8s forwards 3s; /* تظهر بعد 3 ثوانٍ وتتلاشى ببطء */
+            z-index: 100;
+            text-shadow: 0 0 5px #00FF00;
+        }
+
+        @keyframes revealCyberHint {
+            0% { opacity: 0; transform: translateY(10px); }
+            50% { opacity: 0.7; transform: translateY(0); }
+            100% { opacity: 0.5; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="overlay">
+    <h1 id="intro-text">You are so beautiful, Yaman ❤️</h1>
+    <p id="start-prompt">Press to start 🎵</p>
+</div>
+
+<div id="main-content">
+    <div id="heart-box"></div>
+    <div id="english-message">
+
+‏
+I'm attracted to you, and I love your features. I love every detail about you, and I'm really focused on you. I'm waiting for one chance or one situation to talk to you. Sincerely. ❤️
+    </div>
+
+    <div class="butterfly" style="top: 10%; left: 20%; --direction: -1;"></div>
+    <div class="butterfly" style="top: 50%; left: 70%;"></div>
+    <div class="butterfly" style="top: 80%; left: 40%; --direction: -1;"></div>
+    <div class="butterfly" style="top: 30%; left: 90%;"></div>
+    <div class="butterfly" style="top: 60%; left: 10%; --direction: -1;"></div>
+</div>
+
+<div id="cyber-sec-hint">
+    &gt; Secure_Connection.status = Active;<br>
+    &gt; Data_Integrity.check = Passed;<br>
+    &gt; Message.encrypted = True;
+</div>
+
+<audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const audio = document.getElementById('bg-music');
+    const overlay = document.getElementById('overlay');
+    const mainContent = document.getElementById('main-content');
+    
+    const heartWordsArabic = ["أنتِ", "الجمالُ", "المُسِرفُ", "اللامنطِقي"];
+
+    overlay.onclick = function() {
+        audio.play().catch(e => console.log("Audio error"));
+        overlay.style.display = 'none';
+        mainContent.style.opacity = '1';
+        startHeart();
+    };
+
+    function startHeart() {
+        const heartBox = document.getElementById('heart-box');
+        const totalWords = 40; 
+
+        for (let i = 0; i < totalWords; i++) {
+            const t = (i / totalWords) * Math.PI * 2;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            
+            const span = document.createElement('span');
+            span.className = 'heart-word';
+            span.textContent = heartWordsArabic[i % heartWordsArabic.length];
+            
+            const scaleFactor = 19; 
+            span.style.left = (x * scaleFactor) + 'px'; 
+            span.style.top = (y * scaleFactor) + 'px';
+            heartBox.appendChild(span);
+        }
+    }
+
+    // لضمان حركة عشوائية أكثر للفراشات
+    document.querySelectorAll('.butterfly').forEach(b => {
+        const startX = Math.random() * window.innerWidth;
+        const startY = Math.random() * window.innerHeight;
+        const delay = Math.random() * 5; // تأخير عشوائي
+        
+        b.style.left = startX + 'px';
+        b.style.top = startY + 'px';
+        b.style.animationDelay = delay + 's';
+        
+        // تعيين اتجاه الفراشة بشكل عشوائي
+        b.style.setProperty('--direction', Math.random() > 0.5 ? 1 : -1);
+    });
+</script>
+</body>
+</html>
